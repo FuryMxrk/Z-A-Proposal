@@ -137,7 +137,7 @@
   <nav aria-label="Slide navigation" class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-3 no-print">
     <button class="nav-dot active w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="1" title="1. Cover"></button>
     <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="2" title="2. Phased Scope"></button>
-    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="3" title="3. Add-Ons &amp; Future"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="3" title="3. Cloud Costs"></button>
     <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="4" title="4. Payments &amp; Support"></button>
     <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="5" title="5. Governance &amp; POPIA"></button>
     <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="6" title="6. Kickoff"></button>
@@ -386,14 +386,14 @@
     <div class="max-w-6xl mx-auto w-full">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-teal-600">04 / Payments &amp; Support</span>
-        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">40 / 30 / 30 Milestones &amp; Post-Launch Care</h2>
-        <p class="text-slate-600 mt-2 max-w-3xl">Each phase includes a <strong class="text-slate-800">30-day free bug-fix warranty</strong> after go-live.</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">20 / 80 Payment Terms &amp; Post-Launch Care</h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">Simple split: <strong class="text-slate-800">20% deposit down</strong> to start, <strong class="text-slate-800">80% upon completion</strong>. Each phase includes a <strong class="text-slate-800">30-day free bug-fix warranty</strong>.</p>
       </div>
 
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h3 class="font-bold text-slate-900 text-lg">Interactive Phase Payment Calculator</h3>
+            <h3 class="font-bold text-slate-900 text-lg">Interactive 20 / 80 Payment Calculator</h3>
             <p id="calcLabel" class="text-xs text-slate-500">Phase 1 (Recommended Starting Commitment)</p>
           </div>
           <select id="phaseSelect" class="bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
@@ -404,21 +404,16 @@
           </select>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">40% Deposit</div>
-            <div id="m1Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R8,800</div>
-            <div class="text-xs text-slate-600 mt-1">Due to kick off the phase</div>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">30% Staging Demo</div>
-            <div id="m2Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R6,600</div>
-            <div class="text-xs text-slate-600 mt-1">Due on staging review</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">20% Down Payment</div>
+            <div id="m1Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R4,400</div>
+            <div class="text-xs text-slate-600 mt-1">Due on sign-off to initiate the phase</div>
           </div>
           <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">30% Go-Live</div>
-            <div id="m3Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R6,600</div>
-            <div class="text-xs text-slate-600 mt-1">Due on production launch</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">80% Upon Completion</div>
+            <div id="m2Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R17,600</div>
+            <div class="text-xs text-slate-600 mt-1">Due upon final delivery &amp; deployment</div>
           </div>
         </div>
       </div>
@@ -427,9 +422,9 @@
         <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md">
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold mb-3">Recommended</span>
           <h3 class="text-xl font-bold mb-1">Monthly Maintenance Retainer</h3>
-          <div class="text-3xl font-extrabold text-teal-400 mb-3">R1,500 <span class="text-sm font-normal text-slate-400">/ month</span></div>
+          <div class="text-3xl font-extrabold text-teal-400 mb-3">R1,000 <span class="text-sm font-normal text-slate-400">/ month</span></div>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Includes up to <strong class="text-white">5 hours/month</strong> (R300/hr effective) for prompt tuning, Azure checks, and fixes. Extra hours: <strong class="text-white">R325/hr</strong>.
+            Covers ongoing health checks, minor fixes, and prompt care. Additional development hours billed at <strong class="text-white">R325/hr</strong>.
           </p>
         </div>
 
@@ -504,13 +499,13 @@
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
           <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
-          <h3 class="font-bold text-lg mb-2">40% Deposit (R8,800)</h3>
+          <h3 class="font-bold text-lg mb-2">20% Down (R4,400)</h3>
           <p class="text-sm text-slate-300 leading-relaxed">Settle deposit and provision Azure + Google Cloud accounts.</p>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
           <div class="w-9 h-9 rounded-full bg-amber-500 text-slate-950 font-bold text-sm flex items-center justify-center mb-4">3</div>
-          <h3 class="font-bold text-lg mb-2">Staging &amp; Go-Live</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">Review 30% staging demo, then complete 30% launch payment.</p>
+          <h3 class="font-bold text-lg mb-2">Completion (80%)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Review live build, sign off on go-live, and settle the 80% balance.</p>
         </div>
       </div>
 
@@ -635,7 +630,6 @@
       const calcLabel = document.getElementById('calcLabel');
       const m1Amt = document.getElementById('m1Amt');
       const m2Amt = document.getElementById('m2Amt');
-      const m3Amt = document.getElementById('m3Amt');
 
       function formatZar(val) {
         return 'R' + Math.round(val).toLocaleString('en-ZA');
@@ -651,9 +645,8 @@
         const selected = phaseSelect ? phaseSelect.value : '22000';
         const amount = selected === 'synced' ? syncedTotal : Number(selected) || 22000;
 
-        if (m1Amt) m1Amt.textContent = formatZar(amount * 0.4);
-        if (m2Amt) m2Amt.textContent = formatZar(amount * 0.3);
-        if (m3Amt) m3Amt.textContent = formatZar(amount * 0.3);
+        if (m1Amt) m1Amt.textContent = formatZar(amount * 0.2);
+        if (m2Amt) m2Amt.textContent = formatZar(amount * 0.8);
 
         if (calcLabel) {
           calcLabel.textContent = selected === 'synced'
