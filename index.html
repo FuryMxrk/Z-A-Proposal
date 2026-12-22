@@ -214,7 +214,7 @@
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-teal-600">02 / Phased Rollout</span>
           <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">Commit to Phase 1 First</h2>
-          <p class="text-slate-600 mt-2 max-w-2xl">Timelines assume ~10–12 hrs/week outside full-time work. All three systems share one login portal, database, and Azure deployment.</p>
+          <p class="text-slate-600 mt-2 max-w-2xl">Timelines assume ~10–12 hrs/week outside full-time work. Each phase can be commissioned independently (e.g., Phase 1 + Phase 3 without Phase 2) inside one shared login portal, database, and Azure deployment.</p>
         </div>
         <div class="inline-flex items-center gap-2 text-xs font-medium text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-full shrink-0">
           Tap any phase for scope details
@@ -251,7 +251,7 @@
               <span class="w-9 h-9 rounded-xl bg-slate-800 text-white font-bold text-sm flex items-center justify-center shrink-0">P2</span>
               <div>
                 <h3 class="font-bold text-slate-900 text-sm sm:text-base">AI Drawing Compliance Checker (Mock Councillor)</h3>
-                <p class="text-xs text-slate-500">Est. 8–10 Weeks &bull; Pilot on 3–5 past drawings first</p>
+                <p class="text-xs text-slate-500">Est. 8–10 Weeks &bull; Independent of Phase 1 &amp; 3 &bull; Pilot on 3–5 past drawings first</p>
               </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
@@ -261,7 +261,7 @@
           </button>
           <div class="accordion-content px-5 sm:px-6 pb-4">
             <p class="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
-              Council guideline document upload &amp; indexing, architectural drawing/PDF submission, AI Guideline Compliance Score (flagging gaps/errors and suggested fixes), validated on 3–5 historical drawings before locking final pricing.
+              Council guideline document upload &amp; indexing, architectural drawing/PDF submission, AI Guideline Compliance Score (flagging gaps/errors and suggested fixes), validated on 3–5 historical drawings before locking final pricing. <em>(Shared base portal setup applies if commissioned as your first phase.)</em>
             </p>
           </div>
         </div>
@@ -273,7 +273,7 @@
               <span class="w-9 h-9 rounded-xl bg-slate-800 text-white font-bold text-sm flex items-center justify-center shrink-0">P3</span>
               <div>
                 <h3 class="font-bold text-slate-900 text-sm sm:text-base">AI Marketing &amp; Social Analytics Hub</h3>
-                <p class="text-xs text-slate-500">Est. 6–8 Weeks &bull; 1–2 posts/week approval queue</p>
+                <p class="text-xs text-slate-500">Est. 6–8 Weeks &bull; Can run standalone or with Phase 1 (shared base setup applies if first phase)</p>
               </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
@@ -314,7 +314,7 @@
             <div>
               <div class="inline-flex items-center gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 text-amber-700">Future Add-On</span>
-                <span class="text-xs text-slate-500">Phase 2B</span>
+                <span class="text-xs text-slate-500">Phase 2B (Requires P2)</span>
               </div>
               <h3 class="font-bold text-slate-900 mt-1">Multi-Tenant Drawing Checker Resale</h3>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Separate firm workspaces &amp; billing if Z&amp;A outsources System 2.</p>
@@ -330,7 +330,7 @@
       <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
         <div>
           <div class="text-xs uppercase tracking-wider text-teal-400 font-semibold">All-3-Phases Minimum Total</div>
-          <div id="totalSubtitle" class="text-sm text-slate-300 mt-1">Phases 1–3 &bull; Est. ~5–6 Months total (Phase 1 alone is R22,000)</div>
+          <div id="totalSubtitle" class="text-sm text-slate-300 mt-1">All 3 phases combined (optional) &bull; Pick any combination (e.g., P1 + P3 = R44,000)</div>
         </div>
         <div class="text-left sm:text-right">
           <div id="grandTotal" class="text-3xl sm:text-4xl font-extrabold tracking-tight">R69,000</div>
@@ -400,6 +400,7 @@
             <option value="22000" selected>Phase 1: Outreach — R22,000</option>
             <option value="25000">Phase 2: Drawing Checker — R25,000</option>
             <option value="22000">Phase 3: Marketing Hub — R22,000</option>
+            <option value="44000">Phase 1 + Phase 3 — R44,000</option>
             <option value="synced">Synced All-3-Phases Total</option>
           </select>
         </div>
@@ -501,7 +502,7 @@
         <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
           <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">1</div>
           <h3 class="font-bold text-lg mb-2">Sign Off Phase 1</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">Confirm target areas in Durban, owner approvers, and outreach tone.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Choose which phase(s) to start with (e.g., Phase 1 only, or Phase 1 + Phase 3), plus Durban targets and approvers.</p>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
           <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
@@ -668,7 +669,7 @@
         if (grandTotalEl) grandTotalEl.textContent = formatZar(total);
 
         if (activeLabels.length === 0) {
-          if (totalSubtitleEl) totalSubtitleEl.textContent = 'Phases 1–3 • Est. ~5–6 Months total (Phase 1 alone is R22,000)';
+          if (totalSubtitleEl) totalSubtitleEl.textContent = 'All 3 phases combined (optional) • Pick any combination (e.g., P1 + P3 = R44,000)';
           if (totalBadgeEl) {
             totalBadgeEl.textContent = 'Toggle optional add-ons above to preview';
             totalBadgeEl.className = 'text-xs text-slate-400 mt-0.5';
