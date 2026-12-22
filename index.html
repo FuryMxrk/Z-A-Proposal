@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z&amp;A Muhammed Architecture — Z&amp;A Smart Hub Proposal</title>
+  <!-- Tailwind CSS CDN for zero-build hosting on GitHub Pages -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slateNavy: '#0f172a',
+            architect: '#0d9488',
+            amberAccent: '#d97706',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding: 4.5rem 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        padding: 4.5rem 3rem;
+      }
+    }
+
+    .bg-grid-dark {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 320px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-dot.active {
+      background-color: #0d9488;
+      transform: scale(1.35);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.22);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .slide {
+        min-height: auto !important;
+        padding: 2rem 1rem !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .accordion-content {
+        max-height: none !important;
+        opacity: 1 !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- Top Fixed Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/70 no-print">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-teal-600 to-amber-500 transition-all duration-300" style="width: 16.66%;"></div>
+  </div>
+
+  <!-- Minimal Top Header -->
+  <header class="fixed top-1 left-0 right-0 z-40 px-4 sm:px-8 py-3 flex items-center justify-between pointer-events-none no-print">
+    <a href="#1" class="pointer-events-auto inline-flex items-center gap-2 bg-white/90 backdrop-blur border border-slate-200/80 shadow-sm px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-800 hover:border-teal-500 transition">
+      <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+      Z&amp;A Smart Hub &bull; Proposal
+    </a>
+    <div class="pointer-events-auto flex items-center gap-2">
+      <span id="slideCounter" class="hidden sm:inline-flex bg-white/90 backdrop-blur border border-slate-200/80 shadow-sm px-3 py-1.5 rounded-full text-xs font-medium text-slate-600">
+        1 / 6
+      </span>
+      <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-teal-600 text-white text-xs font-medium px-3.5 py-1.5 rounded-full shadow-sm transition cursor-pointer">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+        </svg>
+        PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Right Navigation Dots -->
+  <nav aria-label="Slide navigation" class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-3 no-print">
+    <button class="nav-dot active w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="1" title="1. Cover"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="2" title="2. Phased Scope"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="3" title="3. Add-Ons &amp; Future"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="4" title="4. Payments &amp; Support"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="5" title="5. Governance &amp; POPIA"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-teal-500 transition-all cursor-pointer" data-target="6" title="6. Kickoff"></button>
+  </nav>
+
+  <!-- Floating Bottom Prev / Next Buttons -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2 no-print">
+    <button id="prevBtn" aria-label="Previous slide" class="w-10 h-10 rounded-full bg-white/95 backdrop-blur border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <button id="nextBtn" aria-label="Next slide" class="w-10 h-10 rounded-full bg-teal-600 shadow-md flex items-center justify-center text-white hover:bg-teal-700 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SLIDE 1: COVER                             -->
+  <!-- ========================================== -->
+  <section id="1" data-slide="1" class="slide bg-grid-dark text-white">
+    <div class="max-w-5xl mx-auto w-full relative z-10">
+      <div class="hidden md:block absolute -top-24 -right-16 w-80 h-80 bg-teal-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="hidden md:block absolute -bottom-24 -left-16 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-teal-300 text-xs font-medium tracking-wide uppercase mb-6">
+        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+        Unified Cloud Proposal &bull; 3-Phase Rollout
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-5">
+        Z&amp;A Smart Hub: Outreach, Drawing Compliance &amp; Marketing Portal
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mb-8 leading-relaxed">
+        Lean, minimum-cost phased proposal for <span class="text-white font-semibold">Z&amp;A Muhammed Architecture</span> — one ASP.NET Core Razor Pages + Azure SQL platform with human-in-the-loop owner approvals.
+      </p>
+
+      <div class="flex flex-wrap gap-2.5 sm:gap-3 mb-10 text-xs sm:text-sm">
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200">
+          Prepared by Mark Ramautar
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200">
+          Durban, South Africa
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200">
+          December 22, 2026
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200">
+          Valid: 30 Days
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 no-print">
+        <a href="#2" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-teal-600/25 transition">
+          Explore Phases &amp; Pricing
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+        <span class="text-xs text-slate-400">Use &larr; &rarr; keys, dots, or scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SLIDE 2: PHASED SCOPE & MINIMUM COSTING    -->
+  <!-- ========================================== -->
+  <section id="2" data-slide="2" class="slide bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto w-full">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-600">02 / Phased Rollout</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">Commit to Phase 1 First</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">Timelines assume ~10–12 hrs/week outside full-time work. All three systems share one login portal, database, and Azure deployment.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-full shrink-0">
+          Tap any phase for scope details
+        </div>
+      </div>
+
+      <div class="space-y-3 mb-6">
+        <!-- Phase 1 -->
+        <div class="accordion-item open bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition hover:border-teal-400">
+          <button type="button" class="accordion-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">P1</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">AI Outreach &amp; Receptionist (Core Setup Included)</h3>
+                <p class="text-xs text-slate-500">Est. 6–8 Weeks &bull; Recommended starting phase</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-extrabold text-slate-900 text-base sm:text-lg">R22,000</span>
+              <svg class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-content px-5 sm:px-6 pb-4">
+            <p class="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+              Auth (2 owners + admin), SQL DB, Azure deploy, audit log, Google Maps Durban firm discovery + website email lookup, POPIA-safe intro email requesting consent before sending design pics/pricing, LinkedIn message templates, 2-owner approval dashboard (initial messages + AI-drafted replies), and basic status tracker.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="accordion-item bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition hover:border-teal-400">
+          <button type="button" class="accordion-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <span class="w-9 h-9 rounded-xl bg-slate-800 text-white font-bold text-sm flex items-center justify-center shrink-0">P2</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">AI Drawing Compliance Checker (Mock Councillor)</h3>
+                <p class="text-xs text-slate-500">Est. 8–10 Weeks &bull; Pilot on 3–5 past drawings first</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-extrabold text-slate-900 text-base sm:text-lg">R25,000</span>
+              <svg class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-content px-5 sm:px-6 pb-4">
+            <p class="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+              Council guideline document upload &amp; indexing, architectural drawing/PDF submission, AI Guideline Compliance Score (flagging gaps/errors and suggested fixes), validated on 3–5 historical drawings before locking final pricing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="accordion-item bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition hover:border-teal-400">
+          <button type="button" class="accordion-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <span class="w-9 h-9 rounded-xl bg-slate-800 text-white font-bold text-sm flex items-center justify-center shrink-0">P3</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">AI Marketing &amp; Social Analytics Hub</h3>
+                <p class="text-xs text-slate-500">Est. 6–8 Weeks &bull; 1–2 posts/week approval queue</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-extrabold text-slate-900 text-base sm:text-lg">R22,000</span>
+              <svg class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+          <div class="accordion-content px-5 sm:px-6 pb-4">
+            <p class="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+              Site photo upload, AI poster/text-overlay &amp; caption generation for LinkedIn, Instagram, Facebook, and X, owner approval queue, and manual engagement tracking (likes, comments, views) with AI content recommendations.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Add-Ons -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <label for="socialAutoToggle" class="flex items-start justify-between gap-4 bg-white border-2 border-dashed border-teal-300 hover:border-teal-500 rounded-2xl p-5 cursor-pointer transition shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <input id="socialAutoToggle" type="checkbox" class="addon-toggle mt-1 w-5 h-5 accent-teal-600 rounded cursor-pointer" data-price="6000" data-label="Social Auto-Posting" data-weeks="2" />
+            <div>
+              <div class="inline-flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-teal-50 text-teal-700">Optional Add-On</span>
+                <span class="text-xs text-slate-500">Phase 3</span>
+              </div>
+              <h3 class="font-bold text-slate-900 mt-1">Direct Social API Auto-Posting</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Scheduled publishing after Meta/LinkedIn/X API app approvals.</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-extrabold text-teal-600 text-lg">+R6,000</span>
+          </div>
+        </label>
+
+        <label for="multiTenantToggle" class="flex items-start justify-between gap-4 bg-white border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-2xl p-5 cursor-pointer transition shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <input id="multiTenantToggle" type="checkbox" class="addon-toggle mt-1 w-5 h-5 accent-amber-600 rounded cursor-pointer" data-price="15000" data-label="Phase 2B SaaS Portal" data-weeks="4" />
+            <div>
+              <div class="inline-flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 text-amber-700">Future Add-On</span>
+                <span class="text-xs text-slate-500">Phase 2B</span>
+              </div>
+              <h3 class="font-bold text-slate-900 mt-1">Multi-Tenant Drawing Checker Resale</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Separate firm workspaces &amp; billing if Z&amp;A outsources System 2.</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-extrabold text-amber-600 text-lg">+R15,000</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Dynamic Total Bar -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-teal-400 font-semibold">All-3-Phases Minimum Total</div>
+          <div id="totalSubtitle" class="text-sm text-slate-300 mt-1">Phases 1–3 &bull; Est. ~5–6 Months total (Phase 1 alone is R22,000)</div>
+        </div>
+        <div class="text-left sm:text-right">
+          <div id="grandTotal" class="text-3xl sm:text-4xl font-extrabold tracking-tight">R69,000</div>
+          <div id="totalBadge" class="text-xs text-slate-400 mt-0.5">Toggle optional add-ons above to preview</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SLIDE 3: CLOUD & RUNNING COSTS             -->
+  <!-- ========================================== -->
+  <section id="3" data-slide="3" class="slide bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto w-full">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-600">03 / Infrastructure</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">Client-Paid Cloud &amp; API Estimates</h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">Billed directly to Z&amp;A Muhammed Architecture's Azure and Google accounts so you retain 100% ownership of your data and keys.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase text-teal-700 mb-2">Microsoft Azure</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Hosting, SQL &amp; Blob</h3>
+          <p class="text-sm text-slate-600">Single Linux App Service, SQL Database, and Blob Storage for drawings, site photos, and generated posters.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase text-teal-700 mb-2">Google Cloud</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Maps &amp; Gemini API</h3>
+          <p class="text-sm text-slate-600">Durban firm lookup plus current Gemini Flash API calls for drafting, guideline checks, and copy.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase text-teal-700 mb-2">Email / SMTP</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Approved Outreach &amp; Alerts</h3>
+          <p class="text-sm text-slate-600">Non-blocking transactional email notifications for owner approvals and prospect replies.</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-teal-400">Estimated Monthly Third-Party Spend</div>
+          <p class="text-sm text-slate-300 mt-1">Varies with outreach volume, drawing uploads, and API usage.</p>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold">~R450 – R950 / mo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SLIDE 4: MILESTONE CALCULATOR & SUPPORT    -->
+  <!-- ========================================== -->
+  <section id="4" data-slide="4" class="slide bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto w-full">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-600">04 / Payments &amp; Support</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">40 / 30 / 30 Milestones &amp; Post-Launch Care</h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">Each phase includes a <strong class="text-slate-800">30-day free bug-fix warranty</strong> after go-live.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">Interactive Phase Payment Calculator</h3>
+            <p id="calcLabel" class="text-xs text-slate-500">Phase 1 (Recommended Starting Commitment)</p>
+          </div>
+          <select id="phaseSelect" class="bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
+            <option value="22000" selected>Phase 1: Outreach — R22,000</option>
+            <option value="25000">Phase 2: Drawing Checker — R25,000</option>
+            <option value="22000">Phase 3: Marketing Hub — R22,000</option>
+            <option value="synced">Synced All-3-Phases Total</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">40% Deposit</div>
+            <div id="m1Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R8,800</div>
+            <div class="text-xs text-slate-600 mt-1">Due to kick off the phase</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">30% Staging Demo</div>
+            <div id="m2Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R6,600</div>
+            <div class="text-xs text-slate-600 mt-1">Due on staging review</div>
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">30% Go-Live</div>
+            <div id="m3Amt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">R6,600</div>
+            <div class="text-xs text-slate-600 mt-1">Due on production launch</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold mb-3">Recommended</span>
+          <h3 class="text-xl font-bold mb-1">Monthly Maintenance Retainer</h3>
+          <div class="text-3xl font-extrabold text-teal-400 mb-3">R1,500 <span class="text-sm font-normal text-slate-400">/ month</span></div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Includes up to <strong class="text-white">5 hours/month</strong> (R300/hr effective) for prompt tuning, Azure checks, and fixes. Extra hours: <strong class="text-white">R325/hr</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold mb-3">Pay-As-You-Go</span>
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Ad-Hoc Support</h3>
+          <div class="text-3xl font-extrabold text-slate-900 mb-3">R350 <span class="text-sm font-normal text-slate-500">/ hour</span></div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            No monthly lock-in. Billed in 30-minute increments (1-hour minimum per request).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SLIDE 5: GOVERNANCE, POPIA & BOUNDARIES    -->
+  <!-- ========================================== -->
+  <section id="5" data-slide="5" class="slide bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto w-full">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-600">05 / Governance &amp; Disclaimers</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">Compliance, Data &amp; IP Boundaries</h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">Clear guardrails agreed up front to protect Z&amp;A's accounts and set realistic expectations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-2">POPIA &amp; LinkedIn Safety (Phase 1)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Outreach starts with an owner-approved intro requesting consent before sending portfolios or pricing (confirm wording with Z&amp;A's legal counsel). LinkedIn messages use copy/paste templates rather than automated scraping/bots. Google Maps provides firm/website data—emails are pulled from public sites or confirmed manually.
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Pre-Submission Check (Phase 2)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            The AI Guideline Compliance Score is an internal quality check based on supplied documents; it does not guarantee official municipal approval or replace professional architectural sign-off.
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Social Publishing (Phase 3)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Base Phase 3 delivers AI posters, captions, approval queues, and manual engagement tracking. Direct auto-posting depends on third-party API approvals (optional +R6,000 add-on).
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Code Ownership</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Upon full payment of each phase, Z&amp;A Muhammed Architecture owns the final custom application code for that phase.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SLIDE 6: KICKOFF & ACCEPTANCE              -->
+  <!-- ========================================== -->
+  <section id="6" data-slide="6" class="slide bg-grid-dark text-white">
+    <div class="max-w-5xl mx-auto w-full">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-400">06 / Next Steps</span>
+        <h2 class="text-2xl sm:text-4xl font-bold mt-2">Start With Phase 1</h2>
+        <p class="text-slate-300 mt-2 max-w-2xl">Approve Phase 1 (R22,000), set up Azure/Google billing accounts, and schedule a 30-minute kickoff.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+          <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">1</div>
+          <h3 class="font-bold text-lg mb-2">Sign Off Phase 1</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Confirm target areas in Durban, owner approvers, and outreach tone.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+          <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
+          <h3 class="font-bold text-lg mb-2">40% Deposit (R8,800)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Settle deposit and provision Azure + Google Cloud accounts.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+          <div class="w-9 h-9 rounded-full bg-amber-500 text-slate-950 font-bold text-sm flex items-center justify-center mb-4">3</div>
+          <h3 class="font-bold text-lg mb-2">Staging &amp; Go-Live</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Review 30% staging demo, then complete 30% launch payment.</p>
+        </div>
+      </div>
+
+      <div class="bg-white/5 border border-white/15 backdrop-blur rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 text-sm">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-slate-400 block">Prepared By</span>
+            <span class="font-semibold text-white">Mark Ramautar</span>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-slate-400 block">Client</span>
+            <span class="font-semibold text-white">Z&amp;A Muhammed Architecture</span>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-slate-400 block">Email</span>
+            <span class="font-semibold text-teal-300">ramautarmark4@gmail.com</span>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-slate-400 block">Phone</span>
+            <span class="font-semibold text-white">0837894237</span>
+          </div>
+        </div>
+
+        <button onclick="window.print()" class="no-print shrink-0 inline-flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('section[data-slide]'));
+      const totalSlides = slides.length;
+      const progressBar = document.getElementById('progressBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const navDots = Array.from(document.querySelectorAll('.nav-dot'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      let currentSlide = 1;
+
+      function updateUI(slideNum) {
+        currentSlide = Math.max(1, Math.min(totalSlides, slideNum));
+        const pct = (currentSlide / totalSlides) * 100;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (slideCounter) slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+
+        navDots.forEach((dot) => {
+          dot.classList.toggle('active', Number(dot.dataset.target) === currentSlide);
+        });
+
+        if (prevBtn) prevBtn.disabled = currentSlide === 1;
+        if (nextBtn) nextBtn.disabled = currentSlide === totalSlides;
+
+        if (window.location.hash !== `#${currentSlide}`) {
+          history.replaceState(null, '', `#${currentSlide}`);
+        }
+      }
+
+      function goToSlide(slideNum) {
+        const target = Math.max(1, Math.min(totalSlides, slideNum));
+        const el = document.getElementById(String(target));
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          updateUI(target);
+        }
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const num = Number(entry.target.dataset.slide);
+              if (num) updateUI(num);
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+      slides.forEach((s) => observer.observe(s));
+
+      navDots.forEach((dot) => {
+        dot.addEventListener('click', () => goToSlide(Number(dot.dataset.target)));
+      });
+      if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        }
+      });
+
+      const initialHash = Number(window.location.hash.replace('#', ''));
+      if (initialHash >= 1 && initialHash <= totalSlides) {
+        setTimeout(() => goToSlide(initialHash), 100);
+      } else {
+        updateUI(1);
+      }
+
+      document.querySelectorAll('.accordion-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.closest('.accordion-item').classList.toggle('open');
+        });
+      });
+
+      const BASE_TOTAL = 69000;
+      const addonToggles = Array.from(document.querySelectorAll('.addon-toggle'));
+      const grandTotalEl = document.getElementById('grandTotal');
+      const totalSubtitleEl = document.getElementById('totalSubtitle');
+      const totalBadgeEl = document.getElementById('totalBadge');
+      const phaseSelect = document.getElementById('phaseSelect');
+      const calcLabel = document.getElementById('calcLabel');
+      const m1Amt = document.getElementById('m1Amt');
+      const m2Amt = document.getElementById('m2Amt');
+      const m3Amt = document.getElementById('m3Amt');
+
+      function formatZar(val) {
+        return 'R' + Math.round(val).toLocaleString('en-ZA');
+      }
+
+      function getSyncedTotal() {
+        const extra = addonToggles.reduce((sum, el) => sum + (el.checked ? Number(el.dataset.price || 0) : 0), 0);
+        return BASE_TOTAL + extra;
+      }
+
+      function updateCalculator() {
+        const syncedTotal = getSyncedTotal();
+        const selected = phaseSelect ? phaseSelect.value : '22000';
+        const amount = selected === 'synced' ? syncedTotal : Number(selected) || 22000;
+
+        if (m1Amt) m1Amt.textContent = formatZar(amount * 0.4);
+        if (m2Amt) m2Amt.textContent = formatZar(amount * 0.3);
+        if (m3Amt) m3Amt.textContent = formatZar(amount * 0.3);
+
+        if (calcLabel) {
+          calcLabel.textContent = selected === 'synced'
+            ? `Synced with all-phases total (${formatZar(syncedTotal)})`
+            : `Selected milestone basis (${formatZar(amount)})`;
+        }
+      }
+
+      function updateAddOnsUI() {
+        const activeLabels = addonToggles.filter((el) => el.checked).map((el) => el.dataset.label);
+        const total = getSyncedTotal();
+
+        if (grandTotalEl) grandTotalEl.textContent = formatZar(total);
+
+        if (activeLabels.length === 0) {
+          if (totalSubtitleEl) totalSubtitleEl.textContent = 'Phases 1–3 • Est. ~5–6 Months total (Phase 1 alone is R22,000)';
+          if (totalBadgeEl) {
+            totalBadgeEl.textContent = 'Toggle optional add-ons above to preview';
+            totalBadgeEl.className = 'text-xs text-slate-400 mt-0.5';
+          }
+        } else {
+          if (totalSubtitleEl) totalSubtitleEl.textContent = `Phases 1–3 + ${activeLabels.join(' + ')}`;
+          if (totalBadgeEl) {
+            totalBadgeEl.textContent = `Includes ${formatZar(total - BASE_TOTAL)} in optional add-ons`;
+            totalBadgeEl.className = 'text-xs text-teal-400 mt-0.5 font-medium';
+          }
+        }
+        updateCalculator();
+      }
+
+      addonToggles.forEach((el) => el.addEventListener('change', updateAddOnsUI));
+      if (phaseSelect) phaseSelect.addEventListener('change', updateCalculator);
+
+      updateAddOnsUI();
+    })();
+  </script>
+</body>
+</html>
