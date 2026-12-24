@@ -388,7 +388,7 @@
         </div>
       </div>
 
-      <!-- Dashed Toggleable Add-On Card (Phase 3 Auto-Posting) -->
+      <!-- Dashed Toggleable Add-On Cards (Phase 3 Auto-Posting & Phase 2B Multi-Tenant Resale) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
         <label for="socialAutoToggle" class="flex items-start justify-between gap-4 bg-white border-2 border-dashed border-emerald-300 hover:border-emerald-500 rounded-2xl p-5 cursor-pointer transition shadow-sm">
           <div class="flex items-start gap-3.5">
@@ -402,10 +402,22 @@
           <span class="font-extrabold text-emerald-600 text-lg shrink-0">+R6,000</span>
         </label>
 
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-center">
-          <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Rate Reduction Note</div>
-          <p class="text-xs sm:text-sm text-slate-600">Standard hourly rate is <strong>R300/hr</strong>; ~305 est. hrs (R91,500 standard) are reduced to <strong>R79,000</strong> (<strong>R259/hr effective</strong>, saving R12,500 / ~13.7%). Core base (excl. +R6,000 add-on) = <strong>R73,000</strong>; P1 + P3 = <strong>R50,000</strong>.</p>
-        </div>
+        <label for="slide3MultiTenantToggle" class="flex items-start justify-between gap-4 bg-white border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-2xl p-5 cursor-pointer transition shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <input id="slide3MultiTenantToggle" type="checkbox" class="addon-toggle mt-1 w-5 h-5 accent-amber-600 rounded cursor-pointer" data-price="15000" data-label="Multi-Tenant Drawing Checker Resale" data-weeks="5" />
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 text-amber-800">Optional Add-On &bull; Phase 2B</span>
+              <h3 class="font-bold text-slate-900 mt-1">Multi-Tenant Drawing Checker Resale</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Separate firm workspaces &amp; billing controls (requires Phase 2). Synced with Slide 4.</p>
+            </div>
+          </div>
+          <span class="font-extrabold text-amber-700 text-lg shrink-0">+R15,000</span>
+        </label>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Rate Reduction Note</div>
+        <p class="text-xs sm:text-sm text-slate-600">Standard hourly rate is <strong>R300/hr</strong>; Core Phases 1–3 base = <strong>R73,000</strong> (P1 + P3 = <strong>R50,000</strong>). With +R6,000 Auto-Posting = <strong>R79,000</strong>; with both +R6,000 Auto-Posting &amp; +R15,000 Multi-Tenant Resale = <strong>R94,000</strong>.</p>
       </div>
 
       <!-- Live Subtotal Bar -->
@@ -570,18 +582,18 @@
               <td class="py-2.5 px-4 text-slate-600">If Selected</td>
             </tr>
             <tr class="bg-slate-900 text-white font-extrabold text-base">
-              <td class="py-3.5 px-4 border-r border-slate-700">PACKAGE TOTAL (Core R73,000 + R6,000 Auto-Post)</td>
-              <td class="py-3.5 px-4 border-r border-slate-700">Reduced Rate</td>
-              <td class="py-3.5 px-4 text-right border-r border-slate-700">~305 hrs</td>
-              <td class="py-3.5 px-4 text-right border-r border-slate-700">R259*</td>
-              <td class="py-3.5 px-4 text-right text-emerald-400 border-r border-slate-700">R79,000</td>
+              <td class="py-3.5 px-4 border-r border-slate-700">PACKAGE TOTAL (Core R73,000 + R6,000 + R15,000)</td>
+              <td class="py-3.5 px-4 border-r border-slate-700">All Add-Ons</td>
+              <td class="py-3.5 px-4 text-right border-r border-slate-700">~389 hrs</td>
+              <td class="py-3.5 px-4 text-right border-r border-slate-700">R242*</td>
+              <td class="py-3.5 px-4 text-right text-emerald-400 border-r border-slate-700">R94,000</td>
               <td class="py-3.5 px-4">Phased</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="text-xs text-slate-500 mt-3">
-        *Standard hourly rate is <strong>R300/hr</strong> (R91,500 for ~305 hrs); reduced to <strong>R259/hr effective</strong> (<strong>R79,000</strong> with +R6,000 auto-posting; R73,000 core base). Client-paid hosting, DB, storage, and APIs are billed directly at <strong>zero markup</strong>.
+        *Standard hourly rate is <strong>R300/hr</strong>; Core Phases 1–3 = <strong>R73,000</strong> (~305 hrs), <strong>R79,000</strong> with +R6,000 Auto-Posting, and <strong>R94,000</strong> with both +R6,000 Auto-Posting and +R15,000 Multi-Tenant Resale (~389 hrs, R242/hr effective). Client-paid hosting, DB, storage, and APIs are billed directly at <strong>zero markup</strong>.
       </p>
     </div>
   </section>
@@ -609,7 +621,8 @@
           </div>
           <select id="phaseSelect" class="bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
             <option value="synced" selected>Synced Core + Selected Add-Ons (Dynamic)</option>
-            <option value="79000">Reduced Package (R259/hr) — R79,000</option>
+            <option value="94000">Full Package (Core + Both Add-Ons) — R94,000</option>
+            <option value="79000">Core + Auto-Post — R79,000</option>
             <option value="73000">Core Phases 1–3 Base — R73,000</option>
             <option value="25000">Phase 1: Outreach — R25,000</option>
             <option value="23000">Phase 2: Drawing Checker — R23,000</option>
@@ -829,6 +842,7 @@
       const socialAutoToggle = document.getElementById('socialAutoToggle');
       const p3ExpandToggle = document.getElementById('p3ExpandToggle');
       const multiTenantToggle = document.getElementById('multiTenantToggle');
+      const slide3MultiTenantToggle = document.getElementById('slide3MultiTenantToggle');
 
       const coreSubtotalTotal = document.getElementById('coreSubtotalTotal');
       const coreSubtotalSubtitle = document.getElementById('coreSubtotalSubtitle');
@@ -853,9 +867,16 @@
         if (source === p3ExpandToggle) socialAutoToggle.checked = p3ExpandToggle.checked;
       }
 
+      function syncMultiTenantToggles(source) {
+        if (!multiTenantToggle || !slide3MultiTenantToggle) return;
+        if (source === multiTenantToggle) slide3MultiTenantToggle.checked = multiTenantToggle.checked;
+        if (source === slide3MultiTenantToggle) multiTenantToggle.checked = slide3MultiTenantToggle.checked;
+      }
+
       function getCoreSyncedTotal() {
         const autoExtra = socialAutoToggle && socialAutoToggle.checked ? 6000 : 0;
-        return CORE_BASE + autoExtra;
+        const p2bExtra = multiTenantToggle && multiTenantToggle.checked ? 15000 : 0;
+        return CORE_BASE + autoExtra + p2bExtra;
       }
 
       function getPhase2BSyncedTotal() {
@@ -894,19 +915,22 @@
 
       function updateUIState() {
         const autoOn = Boolean(socialAutoToggle && socialAutoToggle.checked);
+        const p2bOn = Boolean(multiTenantToggle && multiTenantToggle.checked);
         const coreTotal = getCoreSyncedTotal();
         const p2bTotal = getPhase2BSyncedTotal();
         const p3Total = getPhase3SyncedTotal();
 
         if (coreSubtotalTotal) coreSubtotalTotal.textContent = formatZar(coreTotal);
         if (coreSubtotalSubtitle) {
-          coreSubtotalSubtitle.textContent = autoOn
-            ? 'Phases 1–3 base (R73,000) + Direct Social API Auto-Posting (+R6,000)'
-            : 'Phases 1–3 base (R73,000) • Independent commissioning supported';
+          const parts = ['Phases 1–3 base (R73,000)'];
+          if (autoOn) parts.push('Auto-Posting (+R6,000)');
+          if (p2bOn) parts.push('Multi-Tenant Resale (+R15,000)');
+          coreSubtotalSubtitle.textContent = parts.length > 1 ? parts.join(' + ') : parts[0] + ' • Independent commissioning supported';
         }
         if (coreSubtotalBadge) {
-          coreSubtotalBadge.textContent = autoOn ? 'Includes +R6,000 optional add-on' : 'Toggle Direct Social API Auto-Posting above to preview';
-          coreSubtotalBadge.className = autoOn ? 'text-xs text-emerald-400 mt-0.5 font-medium' : 'text-xs text-slate-400 mt-0.5';
+          const extras = (autoOn ? 6000 : 0) + (p2bOn ? 15000 : 0);
+          coreSubtotalBadge.textContent = extras > 0 ? `Includes +${formatZar(extras)} optional add-ons` : 'Toggle optional add-ons above to preview';
+          coreSubtotalBadge.className = extras > 0 ? 'text-xs text-emerald-400 mt-0.5 font-medium' : 'text-xs text-slate-400 mt-0.5';
         }
 
         if (phase2bTotalDisplay) phase2bTotalDisplay.textContent = formatZar(p2bTotal);
@@ -925,7 +949,13 @@
           updateUIState();
         });
       });
-      if (multiTenantToggle) multiTenantToggle.addEventListener('change', updateUIState);
+      [multiTenantToggle, slide3MultiTenantToggle].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('change', () => {
+          syncMultiTenantToggles(el);
+          updateUIState();
+        });
+      });
       if (phaseSelect) phaseSelect.addEventListener('change', updateCalculator);
 
       updateUIState();
